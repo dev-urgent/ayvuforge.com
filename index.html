@@ -300,7 +300,6 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
       <tr><td>Scope events (work outside the package manifest)</td><td>0</td></tr>
       <tr><td>Tokens at role handoffs, vs ~4.9M comparable</td><td>~1.8M</td></tr>
       <tr><td>Handoff overhead — the bottleneck the harness automates</td><td>67.1% / 91.3%</td></tr>
-      <tr><td>Headline metric: cost-per-correct-package (manual vs pipeline)</td><td>$0.28 / $0.43</td></tr>
     </table>
   </div>
 </section>
@@ -313,7 +312,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
       <div class="card">
         <h3>Overhead → correct delivery</h3>
         <p>In the pilot the handoff overhead was <strong>67.1%</strong> (developer) / <strong>91.3%</strong> (architect) — with a human orchestrating every transition. Delivery: <strong>5/5</strong> packages GO, <strong>0</strong> escaped defects, <strong>0</strong> scope events. The harness automates the orchestration — that overhead is no longer human time.</p>
-        <p style="margin-top:10px">An A/B ablation recorded the manual shape at <strong>$0.28</strong> per correct task vs the pipeline's <strong>$0.43</strong> (n=1): the class default became single-session + a drilled QA lens for multi-file tooling packages, and the full pipeline stays for the classes where the split earns its keep (the single-session benchmark scored <strong>3/6</strong> on the multi-edit files). The headline metric is <strong>cost-per-correct-package</strong>, never token counts.</p>
+        <p style="margin-top:10px"><strong>The harness defaults to the cheaper shape.</strong> An A/B ablation (n=1) priced the full three-role pipeline at <strong>$0.43</strong> per correct task vs <strong>$0.28</strong> for the manual shape on a multi-file tooling class — so the recorded class default became <strong>single-session + a drilled QA lens</strong>: the manual shape's cost, plus the drill. The full pipeline stays for the classes where the split earns its keep (the single-session benchmark scored <strong>3/6</strong> on the multi-edit files). The headline metric is <strong>cost-per-correct-package</strong>, never token counts.</p>
       </div>
       <div class="card">
         <h3>Cache-hit economics</h3>

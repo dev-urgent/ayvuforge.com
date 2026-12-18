@@ -54,6 +54,8 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
+a.card{display:block}
+a.card:hover{border-color:rgba(245,165,36,.45)}
 .tick{width:34px;height:34px;border-radius:10px;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.4);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:var(--amber);font-weight:800;font-size:.85rem}
 
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
@@ -291,7 +293,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
   <div class="wrap">
     <p class="kicker">Proven numbers</p>
     <h2>Measured on a real codebase</h2>
-    <p class="lede">The methodology was proven in an agent-role pilot on a multi-tenant data platform with heavy CI gates — before any of the automation existed.</p>
+    <p class="lede">The methodology was proven in an agent-role pilot on a real service — a multi-tenant data platform with heavy CI gates — before any of the automation existed.</p>
     <table class="nums">
       <tr><td>Packages closed with GO</td><td>5 / 5</td></tr>
       <tr><td>Defects found by QA (all LOW) — escaped to production</td><td>7 — 0</td></tr>
@@ -302,6 +304,26 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
     </table>
   </div>
 </section>
+<section id="economics">
+  <div class="wrap">
+    <p class="kicker">The economics</p>
+    <h2>What the overhead buys</h2>
+    <p class="lede">The gates cost tokens. What they return is correct delivery — and the measurement is honest about when the split does not pay.</p>
+    <div class="two">
+      <div class="card">
+        <h3>Overhead → correct delivery</h3>
+        <p>In the pilot the handoff overhead was <strong>67.1%</strong> (developer) / <strong>91.3%</strong> (architect) — with a human orchestrating every transition. Delivery: <strong>5/5</strong> packages GO, <strong>0</strong> escaped defects, <strong>0</strong> scope events. The harness automates the orchestration — that overhead is no longer human time.</p>
+        <p style="margin-top:10px">An A/B ablation recorded the manual shape at <strong>$0.28</strong> per correct task vs the pipeline's <strong>$0.43</strong> (n=1): the class default became single-session + a drilled QA lens for multi-file tooling packages, and the full pipeline stays for the classes where the split earns its keep (the single-session benchmark scored <strong>3/6</strong> on the multi-edit files). The headline metric is <strong>cost-per-correct-package</strong>, never token counts.</p>
+      </div>
+      <div class="card">
+        <h3>Cache-hit economics</h3>
+        <p>Every leg re-reads the same context, so the provider's prompt cache applies: on the default metered model a cache-hit token costs <strong>~1/120</strong> of an input token (<strong>$0.003625</strong> vs <strong>$0.435</strong> per Mtok).</p>
+        <p style="margin-top:10px">Measured on real legs: <strong>98.07%</strong> and <strong>98.15%</strong> cache-hit; a 7.4M-read leg cost <strong>$0.02–0.11</strong> on cache-capable rows vs <strong>$0.68</strong> on the no-cache row. Cache rates are registry data alongside prices — the burn model assumes an 80% hit rate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 <section id="providers">
   <div class="wrap">
@@ -322,16 +344,61 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
   </div>
 </section>
 
+<section id="status">
+  <div class="wrap">
+    <p class="kicker">Status</p>
+    <h2>Where the harness is</h2>
+    <p class="lede"><strong>Phase 1 — the interaction core — shipped and rehearsal-proven (2026-11-27):</strong> the role-pipeline driver, the interaction ledger + calibration, the rules-first classifier, cost governance with the KILL gate, the eval/skill machinery, the MCP surface (20 tools), and the governed delegation ladder. Phase 2 scope: the VSCode extension as the primary surface, Copilot legs, async intake, domain lanes. <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/roadmap.md" style="color:var(--amber)">Roadmap →</a></p>
+  </div>
+</section>
+
+<section id="usecases">
+  <div class="wrap">
+    <p class="kicker">Use cases</p>
+    <h2>End to end — flows, artifacts, gates, failure modes</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-1 · Instantiate the harness</h3><p>Fork the harness, configure the providers, your first package — Phase 1.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-5 · The package pipeline</h3><p>Owner-initiated: architect → gate → developer → gate → qa → gate — the Phase 1 exemplar.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-11 · The interaction layer</h3><p>Typing at the editor: classify → route → record — the product core.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-12 · Calibration during usage</h3><p>Measure → propose → owner approve → A/B → adopt — continuous.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-7 · Cost governance day</h3><p>Snapshots, thresholds, the KILL marker — the cost core is live in Phase 1.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>UC-15 · Emergency and withdrawal</h3><p>Any phase, always available — the kill switch and the withdrawal.</p></a>
+    </div>
+    <p class="flow-note">All fifteen use cases — <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
+  </div>
+</section>
+
+<section id="docs">
+  <div class="wrap">
+    <p class="kicker">Documentation</p>
+    <h2>Read the manual</h2>
+    <div class="grid">
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/getting-started.md"><h3>Getting started</h3><p>Prerequisites, provider setup, the first governed change, the CLI, the MCP surface.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/methodology.md"><h3>The methodology</h3><p>Packages, roles, gates, red-first, honest records, metrics — with the real numbers.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md"><h3>Use cases</h3><p>Fifteen end-to-end flows: artifacts, gates, failure modes.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/guardrails.md"><h3>Guardrails</h3><p>The versioned standard — ten non-negotiables + audit checklist.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/mcp-cockpit.md"><h3>The MCP cockpit</h3><p>The 20-tool MCP surface, client setup, the staleness guard.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/architecture.md"><h3>Architecture</h3><p>Layers, seams, cost governance, supervision.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/adoption.md"><h3>Adoption — manual mode</h3><p>The methodology without the automation — the same discipline, by hand.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/governance.md"><h3>Governance template</h3><p>Residency, retention, audit export, IP.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/vision.md"><h3>Vision</h3><p>The open-infrastructure vision — layers, registries, the contribution loop.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/roadmap.md"><h3>Roadmap</h3><p>Phase 1 proof, Phase 2 scope.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/runbooks/RB-AGENT-HARNESS.md"><h3>Ops runbook</h3><p>Thresholds, kill criteria, withdrawal.</p></a>
+      <a class="card" href="https://github.com/dev-urgent/ayvuforge"><h3>Repository</h3><p>github.com/dev-urgent/ayvuforge — Apache-2.0.</p></a>
+    </div>
+  </div>
+</section>
+
 <section>
   <div class="wrap">
-    <div class="band" id="docs">
+    <div class="band" id="source">
       <div class="outer">
         <div>
-          <h2>Documentation &amp; source</h2>
-          <p>Everything lives in the DevUrgent organization on GitHub.</p>
+          <h2>Source &amp; license</h2>
+          <p>Apache-2.0 — the code. "AyvuForge" is a trademark. Everything lives in the DevUrgent organization on GitHub.</p>
         </div>
         <div class="cta">
-          <a class="btn primary" href="https://github.com/dev-urgent">github.com/dev-urgent</a>
+          <a class="btn primary" href="https://github.com/dev-urgent/ayvuforge">github.com/dev-urgent/ayvuforge</a>
           <a class="btn ghost" href="#contact">Contact</a>
         </div>
       </div>

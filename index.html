@@ -394,19 +394,35 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
 
 <section id="providers">
   <div class="wrap">
-    <p class="kicker">Bring your own model</p>
-    <h2>Providers, budgets, prices — as data</h2>
-    <div class="two">
-      <div>
-        <p class="lede" style="margin-bottom:16px">The harness works with the models you already pay for — at the cheapest tier that meets each request's bar. Roles map to tiers; a four-level chain resolves every leg: per-leg flag → package block → user profile → repo registry — and every resolution is ledgered.</p>
-        <p class="lede" style="margin-bottom:0">Prices, thresholds, tiers and bars live in <code class="mono">config/prices.yaml</code> — data, never code literals.</p>
+    <p class="kicker">BYOM · BYOK</p>
+    <h2>Bring your own model. Bring your own keys.</h2>
+    <p class="lede">AyvuForge never resells tokens and never holds your money. You plug in the models you already pay for — the harness routes each request to the cheapest capable tier and records the decision.</p>
+    <div class="three">
+      <div class="econ">
+        <div class="step">BYOM — bring your own model</div>
+        <h3>Your models</h3>
+        <p>Hosted APIs, a subscription you already have, a local endpoint — any model reachable through a provider row is a candidate. Nothing is mandated; nothing is bundled.</p>
       </div>
-      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
-        <div class="card"><h3>Anthropic</h3><p>the architect and QA legs — your OAuth subscription.</p></div>
-        <div class="card"><h3>DeepSeek</h3><p>a metered developer leg — API key, yours.</p></div>
-        <div class="card"><h3>Copilot · Bedrock</h3><p>provider rows in the registry.</p></div>
-        <div class="card"><h3>local</h3><p>a local endpoint is one row away.</p></div>
+      <div class="econ">
+        <div class="step">BYOK — bring your own keys</div>
+        <h3>Your keys, your bill</h3>
+        <p>Your credentials resolve from your environment — never literal keys, never ours. Money flows through your own payment keys: the harness guides, it never holds your money.</p>
       </div>
+      <div class="econ">
+        <div class="step">Data, not code</div>
+        <h3>Swap a provider with a config edit</h3>
+        <p>Roles map to tiers; tiers list provider.models in preference order; prices, thresholds and bars live in config/prices.yaml. Every resolution is ledgered: per-leg flag → package block → user profile → repo registry.</p>
+      </div>
+    </div>
+    <p class="lede" style="margin-top:28px">Provider rows in the registry — and any Anthropic-compatible endpoint is one row away:</p>
+    <div class="chips">
+      <span class="chip">Anthropic</span>
+      <span class="chip">DeepSeek</span>
+      <span class="chip">OpenRouter — a second metered catalog</span>
+      <span class="chip">NVIDIA NIM</span>
+      <span class="chip">GitHub Copilot</span>
+      <span class="chip">local endpoints</span>
+      <span class="chip">your provider here — one config row</span>
     </div>
   </div>
 </section>

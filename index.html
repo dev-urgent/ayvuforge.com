@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AyvuForge — the evidence-bound agent harness</title>
-<meta name="description" content="AyvuForge — the evidence-bound agent harness: agent intake, a role-pipeline driver, and owner gates.">
+<meta name="description" content="AyvuForge — the evidence-bound agent harness: packages, role pipelines, owner gates, a ledger, and budgeted autonomy. Bring your own model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -25,13 +25,13 @@ a{color:inherit;text-decoration:none}
 .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;font-size:1.05rem}
 .brand svg{width:30px;height:30px}
-.links{display:flex;gap:26px;font-size:.92rem;color:var(--muted);font-weight:500}
+.links{display:flex;gap:22px;font-size:.9rem;color:var(--muted);font-weight:500}
 .links a:hover{color:var(--amber);text-decoration:underline wavy #A78BFA 1.5px;text-underline-offset:4px}
 
 .hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:24px;background:radial-gradient(900px 480px at 85% 0%,rgba(245,165,36,.16),transparent 60%),linear-gradient(160deg,var(--panel) 0%,var(--panel-2) 100%)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:64px 24px 72px}
-.eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 14px}
-.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:0 0 18px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center;padding:64px 24px 56px}
+.eyebrow{display:inline-block;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.14em}
+.hero h1{font-size:clamp(2.1rem,5vw,3.5rem);line-height:1.06;letter-spacing:-.03em;font-weight:800;margin:14px 0 18px}
 .hero p{font-size:1.06rem;color:#B7C2D6;max-width:34rem;margin:0 0 28px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:.95rem;transition:transform .15s ease}
@@ -40,8 +40,12 @@ a{color:inherit;text-decoration:none}
 .btn.ghost{border:1px solid rgba(232,236,243,.22);color:var(--ink)}
 .btn.ghost:hover{border-color:rgba(232,236,243,.5)}
 .hero-art svg{width:100%;height:auto;display:block}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;grid-column:1/-1;margin-top:10px}
+.stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stats b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.stats span{font-size:.78rem;color:var(--muted)}
 
-section{padding:74px 0}
+section{padding:70px 0}
 .kicker{font-family:'JetBrains Mono',monospace;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);margin:0 0 10px}
 h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;margin:0 0 12px}
 .lede{color:var(--muted);max-width:46rem;margin:0 0 34px}
@@ -58,6 +62,27 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .step h3{font-size:.98rem;margin:0 0 4px}
 .step p{margin:0;font-size:.9rem;color:var(--muted)}
 
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.node{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
+.gate{padding:8px 12px;border-radius:10px;border:1px dashed rgba(245,165,36,.6);background:rgba(245,165,36,.08);color:var(--amber)}
+.arr{color:var(--muted)}
+.flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
+.code{background:#080B11;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.65;color:#C9D2E1;white-space:pre;margin:0}
+.code .c{color:#66738C}
+.rules{margin:16px 0 0;padding-left:1.1rem;color:var(--muted);font-size:.93rem}
+.rules li{margin:.3rem 0}
+
+.guards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.guard{border:1px solid var(--line);border-radius:12px;padding:14px 16px;background:var(--panel);font-size:.9rem}
+.guard b{font-family:'JetBrains Mono',monospace;color:var(--amber);font-size:.78rem;margin-right:8px}
+
+.nums{width:100%;border-collapse:collapse}
+.nums td{border-top:1px solid var(--line);padding:11px 4px;font-size:.95rem;vertical-align:top}
+.nums td:last-child{text-align:right;font-family:'JetBrains Mono',monospace;color:var(--amber);white-space:nowrap}
+.nums tr:first-child td{border-top:0}
+
 .band{border:1px solid var(--line);background:linear-gradient(160deg,var(--panel),var(--panel-2));border-radius:24px;padding:46px 24px}
 .band .outer{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
 .band h2{margin:0}
@@ -72,6 +97,8 @@ footer a:hover{color:var(--amber)}
   .hero-art{max-width:420px}
   .links{display:none}
   .band .outer{flex-direction:column;align-items:flex-start}
+  .two{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
 }
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
@@ -91,9 +118,10 @@ footer a:hover{color:var(--amber)}
     </a>
     <nav class="links">
       <a href="#does">What it does</a>
-      <a href="#how">How it does it</a>
-      <a href="#docs">Documentation</a>
-      <a href="#contact">Contact</a>
+      <a href="#pipeline">The pipeline</a>
+      <a href="#examples">Examples</a>
+      <a href="#guardrails">Guardrails</a>
+      <a href="#docs">Docs</a>
     </nav>
   </header>
 </div>
@@ -103,10 +131,10 @@ footer a:hover{color:var(--amber)}
     <div>
       <p class="eyebrow">The Evidence-Bound Agent Harness</p>
       <h1>Agent work,<br>bound to evidence.</h1>
-      <p>AyvuForge is an AI-first coding harness: an always-on agent intake and a role-pipeline driver with owner gates.</p>
+      <p>AyvuForge is an AI-first coding harness: an always-on agent intake and a role-pipeline driver with owner gates. Every package arrives with acceptance criteria, a budget, and a ledger entry behind it.</p>
       <div class="cta">
-        <a class="btn primary" href="#does">What it does →</a>
-        <a class="btn ghost" href="https://github.com/dev-urgent">Documentation</a>
+        <a class="btn primary" href="#pipeline">See the pipeline →</a>
+        <a class="btn ghost" href="#examples">CLI examples</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -125,6 +153,12 @@ footer a:hover{color:var(--amber)}
         </g>
       </svg>
     </div>
+    <div class="stats">
+      <div><b>5/5</b><span>pilot packages closed GO</span></div>
+      <div><b>0</b><span>defects escaped to production</span></div>
+      <div><b>3</b><span>owner gates per package</span></div>
+      <div><b>20</b><span>tools on the MCP surface</span></div>
+    </div>
   </div>
 </section>
 
@@ -132,14 +166,88 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker">What it does</p>
     <h2>A pipeline with gates, not a prompt</h2>
-    <p class="lede">Every package arrives with acceptance criteria, a budget, and a ledger entry behind it.</p>
+    <p class="lede">Four layers, each independently useful: the methodology, the interaction layer, the pipeline driver, and an optional async intake.</p>
     <div class="grid">
-      <div class="card"><div class="tick">01</div><h3>Agent intake and role pipeline</h3><p>A request becomes a package; architect → developer → qa run as fresh sessions.</p></div>
-      <div class="card"><div class="tick">02</div><h3>Owner gates</h3><p>Design, implementation and verdict checkpoints the owner decides.</p></div>
-      <div class="card"><div class="tick">03</div><h3>A ledger</h3><p>Decisions, costs and outcomes recorded append-only.</p></div>
-      <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Spend caps enforced per leg.</p></div>
-      <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs</h3><p>A malformed handoff is refused when written.</p></div>
-      <div class="card"><div class="tick">06</div><h3>Verification by drill</h3><p>Red-first tests; checks are proven to fail.</p></div>
+      <div class="card"><div class="tick">01</div><h3>Agent intake and role pipeline</h3><p>A request becomes a package; architect → developer → qa run as fresh sessions, each on its own worktree.</p></div>
+      <div class="card"><div class="tick">02</div><h3>Owner gates</h3><p>Design, implementation and verdict checkpoints the owner decides — explicit stops, never suggestions.</p></div>
+      <div class="card"><div class="tick">03</div><h3>A ledger</h3><p>Decisions, costs and outcomes recorded append-only; every claim classed verified / reference / deferred.</p></div>
+      <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Per-role budgets stated before the leg; a KILL marker the driver obeys; daily balance snapshots.</p></div>
+      <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs</h3><p>Three strict JSON schemas at write time — a malformed handoff is refused when written, not discovered at the gate.</p></div>
+      <div class="card"><div class="tick">06</div><h3>Verification by drill</h3><p>Red-first tests; every mechanism is RED-drilled (break → red → restore → green). A green suite you can't make red proves nothing.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pipeline">
+  <div class="wrap">
+    <p class="kicker">The pipeline</p>
+    <h2>Three roles, three owner gates</h2>
+    <p class="lede">One fresh session per role, an owner gate between each — the harness refuses to approve its own work.</p>
+    <div class="flow">
+      <span class="node">architect</span><span class="arr">→</span>
+      <span class="gate">owner gate · design</span><span class="arr">→</span>
+      <span class="node">developer</span><span class="arr">→</span>
+      <span class="gate">owner gate · impl</span><span class="arr">→</span>
+      <span class="node">qa</span><span class="arr">→</span>
+      <span class="gate">owner gate · verdict</span><span class="arr">→</span>
+      <span class="node">done</span>
+    </div>
+    <p class="flow-note">A NO-GO sends the package back to a <strong>new architect leg — never a developer patch</strong>. Three consecutive leg deaths escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
+  </div>
+</section>
+
+<section id="package">
+  <div class="wrap">
+    <p class="kicker">A package</p>
+    <h2>The unit of work is a contract</h2>
+    <div class="two">
+      <div>
+        <p class="lede" style="margin-bottom:16px">Everything is a <strong>package</strong>: one manifest, explicit budgets, explicit acceptance criteria. The manifest is a contract — any diff outside it is a scope event, and zero scope events is an acceptance criterion.</p>
+        <p class="lede" style="margin-bottom:0"><code class="mono">prepare</code> records <code class="mono">base_commit</code> and cuts the worktree from it — never from a moved main; a dirty-tree witness brackets every package.</p>
+      </div>
+      <pre class="code">package: DEMO-1
+title: "&lt;one line&gt;"
+status: designed            <span class="c"># designed → in_progress → qa → done | escalated</span>
+owner_decision: pending     <span class="c"># pending | approved | rejected</span>
+handoff_contract: openspec  <span class="c"># every approve runs the handoff check first</span>
+doa:                        <span class="c"># definition of acceptance</span>
+  - "&lt;machine-checkable acceptance criterion&gt;"
+budget_tokens_total: 1500000
+base_commit: "&lt;sha&gt;"</pre>
+    </div>
+  </div>
+</section>
+
+<section id="examples">
+  <div class="wrap">
+    <p class="kicker">Examples</p>
+    <h2>Drive it from the CLI</h2>
+    <p class="lede">First change is a governed change: <span class="mono">prepare</span> → <span class="mono">run</span> → <span class="mono">approve</span>, three times.</p>
+    <pre class="code">python3 scripts/agent_pipeline.py prepare DEMO-1      <span class="c"># worktree + witness + settings</span>
+python3 scripts/agent_pipeline.py run DEMO-1 --leg architect   <span class="c"># fresh session</span>
+python3 scripts/agent_pipeline.py approve DEMO-1 --gate design <span class="c"># the owner gate</span>
+python3 scripts/agent_pipeline.py run DEMO-1 --leg developer
+python3 scripts/agent_pipeline.py approve DEMO-1 --gate impl
+python3 scripts/agent_pipeline.py run DEMO-1 --leg qa
+python3 scripts/agent_pipeline.py approve DEMO-1 --gate verdict</pre>
+    <ul class="rules">
+      <li>a gate card renders the machine facts first — the record, then the alternatives</li>
+      <li>a QA NO-GO, or your verdict rejection, sends the package back to a <strong>new architect leg</strong></li>
+      <li>three leg deaths escalate the package to you</li>
+      <li>the metered leg is refused while the KILL marker or pause flag exists</li>
+    </ul>
+    <div class="two" style="margin-top:26px">
+      <pre class="code">python3 scripts/agent_classify.py classify "fix the typo in the runbook"
+<span class="c"># → route=smallfix decided_by=rules tier=standard model=deepseek.deepseek-v4-pro</span>
+
+python3 scripts/agent_ledger.py report        <span class="c"># calibration vs pre-registered bars</span>
+python3 scripts/agent_ledger.py export --out audit.json   <span class="c"># the audit trail</span>
+
+claude mcp add AyvuForge -- python3 scripts/agent_mcp.py  <span class="c"># the 20-tool MCP cockpit</span></pre>
+      <pre class="code">python3 scripts/agent_cost.py snapshot   <span class="c"># today's balance + delta</span>
+python3 scripts/agent_cost.py check      <span class="c"># thresholds: $40/$60 monthly</span>
+python3 scripts/agent_cost.py kill       <span class="c"># write the KILL marker (the driver obeys)</span>
+python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
     </div>
   </div>
 </section>
@@ -150,11 +258,66 @@ footer a:hover{color:var(--amber)}
     <h2>Five practices</h2>
     <p class="lede">The work is evidence-bound from the first line to the record.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Evidence-bound delivery</h3><p>The work is framed as a package with checkable acceptance criteria.</p></div>
-      <div class="step"><div class="n">2</div><h3>The gated package</h3><p>Design, build and verify handoff through gates.</p></div>
-      <div class="step"><div class="n">3</div><h3>Budgeted autonomy</h3><p>Agents spend within an explicit budget.</p></div>
-      <div class="step"><div class="n">4</div><h3>Human-gated calibration</h3><p>The owner's corrections calibrate the automation.</p></div>
-      <div class="step"><div class="n">5</div><h3>Guardrails that hold</h3><p>Isolation, attestation, the ledger.</p></div>
+      <div class="step"><div class="n">1</div><h3>Evidence-bound delivery</h3><p>The work is framed as a package with checkable acceptance criteria — no criterion, no package.</p></div>
+      <div class="step"><div class="n">2</div><h3>The gated package</h3><p>Three roles, a fresh session each, an owner gate between: design → impl → verdict.</p></div>
+      <div class="step"><div class="n">3</div><h3>Budgeted autonomy</h3><p>Per-role budgets stated before the leg; spend stops at 80%, one recovery, then escalation.</p></div>
+      <div class="step"><div class="n">4</div><h3>Human-gated calibration</h3><p>Owner corrections become ground-truth labels; proposals are shown to you, never auto-applied.</p></div>
+      <div class="step"><div class="n">5</div><h3>Guardrails that hold</h3><p>Isolation in per-package worktrees, schema-validated handoffs, a tamper-chained ledger.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="guardrails">
+  <div class="wrap">
+    <p class="kicker">Guardrails · versioned 1.0</p>
+    <h2>Ten non-negotiables</h2>
+    <p class="lede">The auditable form of the methodology. Adopt the harness — or just the methodology, in manual mode — and these are what an audit checks against.</p>
+    <div class="guards">
+      <div class="guard"><b>01</b>Coarse packages — one manifest, explicit budgets, explicit acceptance criteria.</div>
+      <div class="guard"><b>02</b>Owner gates — no role boundary crossed without the owner's approval.</div>
+      <div class="guard"><b>03</b>Red-first — every fix ships with a test that fails before and passes after.</div>
+      <div class="guard"><b>04</b>Honest classification — tree defect or environment, in writing, before any fix decision.</div>
+      <div class="guard"><b>05</b>Verification honesty — a check that could not run is disclosed as not-run.</div>
+      <div class="guard"><b>06</b>Isolation discipline — per-package worktrees, never the shared checkout.</div>
+      <div class="guard"><b>07</b>Budget discipline — budgets stated before the leg; the external kill gate obeyed.</div>
+      <div class="guard"><b>08</b>Measurement contract — the metrics are the evidence base; purity exits 0 before done.</div>
+      <div class="guard"><b>09</b>Secrets discipline — credentials resolve from environment references, never literal keys.</div>
+      <div class="guard"><b>10</b>No self-approval — the harness never approves its own work.</div>
+    </div>
+  </div>
+</section>
+
+<section id="numbers">
+  <div class="wrap">
+    <p class="kicker">Proven numbers</p>
+    <h2>Measured on a real codebase</h2>
+    <p class="lede">The methodology was proven in an agent-role pilot on a multi-tenant data platform with heavy CI gates — before any of the automation existed.</p>
+    <table class="nums">
+      <tr><td>Packages closed with GO</td><td>5 / 5</td></tr>
+      <tr><td>Defects found by QA (all LOW) — escaped to production</td><td>7 — 0</td></tr>
+      <tr><td>Scope events (work outside the package manifest)</td><td>0</td></tr>
+      <tr><td>Tokens at role handoffs, vs ~4.9M comparable</td><td>~1.8M</td></tr>
+      <tr><td>Handoff overhead — the bottleneck the harness automates</td><td>67.1% / 91.3%</td></tr>
+      <tr><td>Headline metric: cost-per-correct-package (manual vs pipeline)</td><td>$0.28 / $0.43</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="providers">
+  <div class="wrap">
+    <p class="kicker">Bring your own model</p>
+    <h2>Providers, budgets, prices — as data</h2>
+    <div class="two">
+      <div>
+        <p class="lede" style="margin-bottom:16px">The harness works with the models you already pay for — at the cheapest tier that meets each request's bar. Roles map to tiers; a four-level chain resolves every leg: per-leg flag → package block → user profile → repo registry — and every resolution is ledgered.</p>
+        <p class="lede" style="margin-bottom:0">Prices, thresholds, tiers and bars live in <code class="mono">config/prices.yaml</code> — data, never code literals.</p>
+      </div>
+      <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">
+        <div class="card"><h3>Anthropic</h3><p>the architect and QA legs — your OAuth subscription.</p></div>
+        <div class="card"><h3>DeepSeek</h3><p>a metered developer leg — API key, yours.</p></div>
+        <div class="card"><h3>Copilot · Bedrock</h3><p>provider rows in the registry.</p></div>
+        <div class="card"><h3>local</h3><p>a local endpoint is one row away.</p></div>
+      </div>
     </div>
   </div>
 </section>

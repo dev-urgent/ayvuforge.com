@@ -120,7 +120,7 @@ footer a:hover{color:var(--amber)}
 .econ p{color:var(--muted);font-size:.93rem;margin:8px 0 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:var(--amber)}
-.chev{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.chev{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
 .chev div{border:1px solid var(--line);border-radius:12px;padding:12px;background:rgba(255,255,255,.02)}
 .chev b{display:block;font-size:.9rem}
 .chev span{font-size:.8rem;color:var(--muted)}
@@ -157,6 +157,7 @@ footer a:hover{color:var(--amber)}
       AyvuForge
     </a>
     <nav class="links">
+      <a href="#for">Who it's for</a>
       <a href="#does">What it does</a>
       <a href="#pipeline">The pipeline</a>
       <a href="#examples">Examples</a>
@@ -171,10 +172,10 @@ footer a:hover{color:var(--amber)}
     <div>
       <p class="eyebrow">The Evidence-Bound Agent Harness</p>
       <h1>Agent work,<br>bound to evidence.</h1>
-      <p>AyvuForge is an AI-first coding harness: an always-on agent intake and a role-pipeline driver with owner gates. Every package arrives with acceptance criteria, a budget, and a ledger entry behind it.</p>
+      <p>AyvuForge is an open-source harness that puts a disciplined, auditable, cost-bounded way of working with coding agents between you and the model. An agent harness is the layer between you and the AI coder: it reads your request, runs the real work as a pipeline with owner gates, and keeps a ledger behind every step — so the work is verifiable, the money is measured, and you stay in control.</p>
       <div class="cta">
-        <a class="btn primary" href="#pipeline">See the pipeline →</a>
-        <a class="btn ghost" href="#examples">CLI examples</a>
+        <a class="btn primary" href="#docs">Start here →</a>
+        <a class="btn ghost" href="#pipeline">See the pipeline →</a>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
@@ -198,7 +199,20 @@ footer a:hover{color:var(--amber)}
       <div><b>0</b><span>defects escaped to production</span></div>
       <div><b>3</b><span>owner gates per package</span></div>
       <div><b>20</b><span>tools on the MCP surface</span></div>
-      <div><b>100%</b><span>coverage — the quality ratchet</span></div>
+      <div><b>100%</b><span>coverage — the harness tree's ratchet</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="for">
+  <div class="wrap">
+    <p class="kicker">Who it's for</p>
+    <h2>From the first-time builder to the auditor</h2>
+    <p class="lede">The same surface guides a novice and runs a professional package. Bring your own model keys — AyvuForge guides, it never holds your money.</p>
+    <div class="grid">
+      <div class="card"><h3>The first-time builder</h3><p>You know what you need, not how to build it. Say it in plain words — the harness asks the right questions and builds with you.</p></div>
+      <div class="card"><h3>The developer</h3><p>Your repo, your models, your keys. Every change is a package: acceptance criteria, a budget, and the gates you approve.</p></div>
+      <div class="card"><h3>The team that must prove it</h3><p>Every gate, decision and cost lands in the ledger; a signed compliance pack lets a third party verify a package offline.</p></div>
     </div>
   </div>
 </section>
@@ -207,12 +221,12 @@ footer a:hover{color:var(--amber)}
   <div class="wrap">
     <p class="kicker">What it does</p>
     <h2>A pipeline with gates, not a prompt</h2>
-    <p class="lede">Four layers, each independently useful: the methodology, the interaction layer, the pipeline driver, and an optional async intake.</p>
+    <p class="lede">An agent harness is the layer between you and the coding agent: it decides what a request needs, runs the deep work in isolation, and stops at your approval gates. AyvuForge is three layers, each independently useful: the methodology, the interaction layer, and the pipeline driver (an optional async intake was evaluated — none of the candidates were adopted).</p>
     <div class="grid">
-      <div class="card"><div class="tick">01</div><h3>Agent intake and role pipeline</h3><p>A request becomes a package; architect → developer → qa run as fresh sessions, each on its own worktree.</p></div>
+      <div class="card"><div class="tick">01</div><h3>The role pipeline</h3><p>A request becomes a package — the unit of work: one manifest, acceptance criteria, a budget. Architect → developer → qa run as fresh sessions, each on its own worktree.</p></div>
       <div class="card"><div class="tick">02</div><h3>Owner gates</h3><p>Design, implementation and verdict checkpoints the owner decides — explicit stops, never suggestions.</p></div>
       <div class="card"><div class="tick">03</div><h3>A ledger</h3><p>Decisions, costs and outcomes recorded append-only; every claim classed verified / reference / deferred.</p></div>
-      <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Per-role budgets stated before the leg; a KILL marker the driver obeys; daily balance snapshots.</p></div>
+      <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Per-role budgets stated before the leg (one fresh session of a role); a KILL marker the driver obeys; daily balance snapshots.</p></div>
       <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs</h3><p>Three strict JSON schemas at write time — a malformed handoff is refused when written, not discovered at the gate.</p></div>
       <div class="card"><div class="tick">06</div><h3>Verification by drill</h3><p>Red-first tests; every mechanism is RED-drilled (break → red → restore → green). A green suite you can't make red proves nothing.</p></div>
     </div>
@@ -233,7 +247,49 @@ footer a:hover{color:var(--amber)}
       <span class="gate">owner gate · verdict</span><span class="arr">→</span>
       <span class="node">done</span>
     </div>
-    <p class="flow-note">A NO-GO sends the package back to a <strong>new architect leg — never a developer patch</strong>. Three consecutive leg deaths escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
+    <p class="flow-note">A NO-GO sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three consecutive leg deaths escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
+  </div>
+</section>
+
+<section id="usecases">
+  <div class="wrap">
+    <p class="kicker">Use cases</p>
+    <h2>Four stories from a day with the harness</h2>
+    <p class="lede">The flows, in plain words. The full fifteen — with artifacts, gates, failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
+    <div class="stories">
+      <div class="story">
+        <span class="chapter">Story 01 · the first governed change</span>
+        <h3>"Change this — and prove it."</h3>
+        <p>You clone AyvuForge for your repo and write one package file: the change, the acceptance criteria, a budget. Then the loop runs:</p>
+        <ol>
+          <li><strong>architect</strong> designs it → the gate card → you approve</li>
+          <li><strong>developer</strong> builds it red-first → the gate card → you approve</li>
+          <li><strong>qa</strong> re-derives every criterion and drills the checks → the gate card → you approve</li>
+        </ol>
+        <p>Three gates, a ledger entry — the whole story on record.</p>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 02 · typing at the editor</span>
+        <h3>"Fix the typo in the runbook."</h3>
+        <p>You type it. The harness classifies first — rules, no model tokens spent. Route: <em>smallfix</em>, tier standard, the cheapest capable model.</p>
+        <p>The router records its decision — and your correction, if you disagree, becomes a ground-truth label for the next route.</p>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 03 · the budget stops the line</span>
+        <h3>The KILL marker.</h3>
+        <p>Mid-day the spend snapshot crosses the threshold. The check writes the KILL marker.</p>
+        <p>The next metered leg refuses to start. You review the ledger, clear the marker with <code class="mono">resume</code> — and the record shows exactly what was spent, and on what.</p>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 04 · it learns from your corrections</span>
+        <h3>Proposals, never auto-applied.</h3>
+        <p>Over a week your corrections pile up. The ledger report compares the override rate with pre-registered bars and prints a proposal.</p>
+        <p>Measure → propose → <strong>you approve</strong> → A/B → adopt. Nothing changes itself.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -250,7 +306,7 @@ footer a:hover{color:var(--amber)}
 title: "&lt;one line&gt;"
 status: designed            <span class="c"># designed → in_progress → qa → done | escalated</span>
 owner_decision: pending     <span class="c"># pending | approved | rejected</span>
-handoff_contract: openspec  <span class="c"># every approve runs the handoff check first</span>
+handoff_contract: openspec  <span class="c"># openspec = the spec-change workflow; every approve checks it first</span>
 doa:                        <span class="c"># definition of acceptance</span>
   - "&lt;machine-checkable acceptance criterion&gt;"
 budget_tokens_total: 1500000
@@ -272,7 +328,7 @@ python3 scripts/agent_pipeline.py approve DEMO-1 --gate impl
 python3 scripts/agent_pipeline.py run DEMO-1 --leg qa
 python3 scripts/agent_pipeline.py approve DEMO-1 --gate verdict</pre>
     <ul class="rules">
-      <li>a gate card renders the machine facts first — the record, then the alternatives</li>
+      <li>a gate card — the page that renders the machine facts first: the record, then the alternatives</li>
       <li>a QA NO-GO, or your verdict rejection, sends the package back to a <strong>new architect leg</strong></li>
       <li>three leg deaths escalate the package to you</li>
       <li>the metered leg is refused while the KILL marker or pause flag exists</li>
@@ -284,7 +340,7 @@ python3 scripts/agent_pipeline.py approve DEMO-1 --gate verdict</pre>
 python3 scripts/agent_ledger.py report        <span class="c"># calibration vs pre-registered bars</span>
 python3 scripts/agent_ledger.py export --out audit.json   <span class="c"># the audit trail</span>
 
-claude mcp add AyvuForge -- python3 scripts/agent_mcp.py  <span class="c"># the 20-tool MCP cockpit</span></pre>
+claude mcp add AyvuForge -- python3 scripts/agent_mcp.py  <span class="c"># the 20-tool MCP surface (Model Context Protocol)</span></pre>
       <pre class="code">python3 scripts/agent_cost.py snapshot   <span class="c"># today's balance + delta</span>
 python3 scripts/agent_cost.py check      <span class="c"># thresholds: $40/$60 monthly</span>
 python3 scripts/agent_cost.py kill       <span class="c"># write the KILL marker (the driver obeys)</span>
@@ -337,13 +393,13 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
       <div class="bignum"><b>5 / 5</b><span>packages closed GO</span></div>
       <div class="bignum"><b>0</b><span>defects escaped to production — 7 found by QA, all LOW</span></div>
       <div class="bignum"><b>0</b><span>scope events — work outside the package manifest</span></div>
-      <div class="bignum"><b>1.8M</b><span>tokens at role handoffs — vs ~4.9M for the comparable approach</span></div>
+      <div class="bignum"><b>1.8M</b><span>tokens at role handoffs — vs ~4.9M for the comparable fix-wave campaign</span></div>
     </div>
     <div class="bars" style="margin-top:22px">
       <div class="bar-row"><span class="lbl">pilot</span><div class="bar-track"><div class="bar-fill" style="width:37%"></div></div><b>~1.8M tokens</b></div>
       <div class="bar-row"><span class="lbl">comparable</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>~4.9M tokens</b></div>
     </div>
-    <p class="lede" style="margin-top:16px">The improvement, plainly: every package landed GO with nothing escaped, for ~63% fewer tokens than the comparable approach. The price was the human handoff overhead — 67.1% (developer) / 91.3% (architect) — which the harness now automates.</p>
+    <p class="lede" style="margin-top:16px">The improvement, plainly: every package landed GO with nothing escaped, for ~63% fewer tokens than the comparable fix-wave campaign. The price was the human handoff overhead — 67.1% (developer) / 91.3% (architect) — which the harness now automates.</p>
   </div>
 </section>
 <section id="economics">
@@ -370,16 +426,16 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
         <h3>The harness picks the cheaper shape</h3>
         <p>Not every package needs three roles. The harness measures and routes — the headline metric is <strong>cost-per-correct-package</strong>, never token counts.</p>
         <div class="chev">
-          <div><b>single-session + drilled QA</b><span>the class default for multi-file tooling — the manual shape's $0.28 per correct task</span></div>
-          <div><b>full pipeline</b><span>architect → developer → qa — where the split earns its keep: the single-session benchmark scored 3/6 on the multi-edit files</span></div>
+          <div><b>single-session + drilled QA</b><span>the class default for multi-file tooling — the manual mode's $0.28 per correct task</span></div>
+          <div><b>full pipeline</b><span>architect → developer → qa — where the split earns its keep: the single-session benchmark scored 3 of 6 tasks on the multi-edit files</span></div>
         </div>
-        <p>An A/B ablation (n=1) priced the full pipeline at $0.43 per correct task vs $0.28 for the manual shape — so the default for that class became the cheaper shape: the manual cost, plus the drill.</p>
+        <p>An A/B comparison (an ablation, one run — n=1) priced the full pipeline at $0.43 per correct task vs $0.28 for the manual mode — so the default for that class became the cheaper shape: the manual cost, plus the drill.</p>
       </div>
 
       <div class="econ">
         <div class="step">3 · the cache</div>
         <h3>Every leg re-reads the same context</h3>
-        <p>So the provider's prompt cache applies. Per Mtok on the default metered model:</p>
+        <p>So the provider's prompt cache applies. Per million tokens (Mtok) on the default metered model:</p>
         <div class="bars">
           <div class="bar-row"><span class="lbl">input</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>$0.435</b></div>
           <div class="bar-row"><span class="lbl">cache hit</span><div class="bar-track"><div class="bar-fill" style="width:.83%"></div></div><b>$0.003625</b></div>
@@ -450,7 +506,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
         <span class="tag">Phase 2 · shipped · 2026-12-19</span>
         <h3>The surfaces &amp; the evidence layer</h3>
         <ul>
-          <li>the VSCode thin client</li>
+          <li>the VSCode thin client — the cockpit actions on the MCP surface</li>
           <li>Copilot legs — the headless runner + the runner selection</li>
           <li>the OpenHarness runner seam</li>
           <li>interactive attach mode</li>
@@ -458,7 +514,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
           <li>the subscription cost adapter</li>
           <li>the work benchmark + rehearsal kit</li>
           <li>the receipt layer — the signed compliance pack, the verify tiers, the key chain</li>
-          <li>the coverage ratchet at 100.0%</li>
+          <li>the coverage ratchet — 100.0% on the harness tree (the exported suite ships a 40.63% floor)</li>
         </ul>
       </div>
       <div class="phase next">
@@ -479,9 +535,9 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
   <div class="wrap">
     <p class="kicker">The evidence layer · new 2026-12-19</p>
     <h2>A receipt anyone can verify — offline</h2>
-    <p class="lede">Every package leaves a self-contained compliance pack: its ledger rows, the verified chain segment, the controls — sealed and signed. A third party checks it from the file alone, with no key file and no service.</p>
+    <p class="lede">Every package leaves a self-contained compliance pack: its ledger rows, the verified chain segment, the derived controls — sealed and signed. A third party checks it from the file alone, with no key file and no service.</p>
     <div class="grid">
-      <div class="card"><h3>Signed — Ed25519</h3><p>The pack carries an EdDSA (Ed25519) DSSE signature over the canonical recomputed values. Verify it with the public key that travels in the pack — or pin the PEM you trust.</p></div>
+      <div class="card"><h3>Signed — Ed25519</h3><p>The pack carries an EdDSA (Ed25519) DSSE (Dead Simple Signing Envelope) signature over the canonical recomputed values. Verify it with the public key that travels in the pack — or pin the PEM you trust.</p></div>
       <div class="card"><h3>Offline verify tiers</h3><p><code class="mono">agent-compliance verify PACK.json</code> recomputes the pack hash, the ledger chain and the controls from the pack's own bytes; the exit-code contract separates malformed, tampered, provenance-unmet and untrusted.</p></div>
       <div class="card"><h3>The key chain</h3><p>Succession and revocation are signed, hash-linked chain entries: the root is pinned, an old receipt still verifies, and a revoked key is decided by the attested signing instant.</p></div>
       <div class="card"><h3>The digest pin</h3><p><code class="mono">key_chain_digest</code> — the canonical sha256 of the chain a verifier can pin out of band (<code class="mono">--key-chain-sha256</code>).</p></div>
@@ -490,52 +546,11 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
   </div>
 </section>
 
-<section id="usecases">
-  <div class="wrap">
-    <p class="kicker">Use cases</p>
-    <h2>Four stories from a day with the harness</h2>
-    <p class="lede">The flows, in plain words. The full fifteen — with artifacts, gates, failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
-    <div class="stories">
-      <div class="story">
-        <span class="chapter">Story 01 · the first governed change</span>
-        <h3>"Change this — and prove it."</h3>
-        <p>You clone AyvuForge for your repo and write one package file: the change, the acceptance criteria, a budget. Then the loop runs:</p>
-        <ol>
-          <li><strong>architect</strong> designs it → the gate card → you approve</li>
-          <li><strong>developer</strong> builds it red-first → the gate card → you approve</li>
-          <li><strong>qa</strong> re-derives every criterion and drills the checks → the gate card → you approve</li>
-        </ol>
-        <p>Three gates, a ledger entry — the whole story on record.</p>
-      </div>
-
-      <div class="story">
-        <span class="chapter">Story 02 · typing at the editor</span>
-        <h3>"Fix the typo in the runbook."</h3>
-        <p>You type it. The harness classifies first — rules, no model tokens spent. Route: <em>smallfix</em>, tier standard, the cheapest capable model.</p>
-        <p>The router records its decision — and your correction, if you disagree, becomes a ground-truth label for the next route.</p>
-      </div>
-
-      <div class="story">
-        <span class="chapter">Story 03 · the budget stops the line</span>
-        <h3>The KILL marker.</h3>
-        <p>Mid-day the spend snapshot crosses the threshold. The check writes the KILL marker.</p>
-        <p>The next metered leg refuses to start. You review the ledger, clear the marker with <code class="mono">resume</code> — and the record shows exactly what was spent, and on what.</p>
-      </div>
-
-      <div class="story">
-        <span class="chapter">Story 04 · it learns from your corrections</span>
-        <h3>Proposals, never auto-applied.</h3>
-        <p>Over a week your corrections pile up. The ledger report compares the override rate with pre-registered bars and prints a proposal.</p>
-        <p>Measure → propose → <strong>you approve</strong> → A/B → adopt. Nothing changes itself.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
 <section id="docs">
   <div class="wrap">
     <p class="kicker">Documentation</p>
     <h2>Read the manual</h2>
+    <p class="lede">The full manual lives in the repository — private until the public flip, so the links below go live then. Prerequisites: Linux or macOS, Python 3.9+, git ≥ 2.32, the Claude Code CLI, and your own model keys.</p>
     <div class="grid">
       <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/getting-started.md"><h3>Getting started</h3><p>Prerequisites, provider setup, the first governed change, the CLI, the MCP surface.</p></a>
       <a class="card" href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/methodology.md"><h3>The methodology</h3><p>Packages, roles, gates, red-first, honest records, metrics — with the real numbers.</p></a>

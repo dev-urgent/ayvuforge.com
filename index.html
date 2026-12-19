@@ -138,6 +138,12 @@ footer a:hover{color:var(--amber)}
 .story p{margin:0 0 8px;color:var(--muted);font-size:.92rem}
 .story ol{margin:8px 0 0;padding-left:1.2rem;color:var(--muted);font-size:.9rem}
 .story ol li{margin:.3rem 0}
+details.more-stories{margin-top:18px}
+details.more-stories > summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.95rem;color:var(--amber);padding:10px 18px;border:1px solid var(--line);border-radius:99px;background:var(--panel)}
+details.more-stories > summary::-webkit-details-marker{display:none}
+details.more-stories > summary::after{content:"↓"}
+details.more-stories[open] > summary::after{content:"↑"}
+details.more-stories > .stories{margin-top:18px}
 .bignums{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
 .bignum{border:1px solid var(--line);border-radius:16px;padding:18px;background:var(--panel)}
 .bignum b{display:block;font-size:2rem;font-weight:800;letter-spacing:-.02em}
@@ -254,8 +260,8 @@ footer a:hover{color:var(--amber)}
 <section id="usecases">
   <div class="wrap">
     <p class="kicker">Use cases</p>
-    <h2>Four stories from a day with the harness</h2>
-    <p class="lede">The flows, in plain words. The full fifteen — with artifacts, gates, failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
+    <h2>Fifteen stories from a day with the harness</h2>
+    <p class="lede">The flows, in plain words. Six to start — nine more behind the button. The full use-case manual, with artifacts, gates and failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
     <div class="stories">
       <div class="story">
         <span class="chapter">Story 01 · the first governed change</span>
@@ -272,24 +278,162 @@ footer a:hover{color:var(--amber)}
       <div class="story">
         <span class="chapter">Story 02 · typing at the editor</span>
         <h3>"Fix the typo in the runbook."</h3>
-        <p>You type it. The harness classifies first — rules, no model tokens spent. Route: <em>smallfix</em>, tier standard, the cheapest capable model.</p>
-        <p>The router records its decision — and your correction, if you disagree, becomes a ground-truth label for the next route.</p>
+        <p>You type it. The harness classifies first — rules, no model tokens spent.</p>
+        <ol>
+          <li>route: <em>smallfix</em>, tier standard, the cheapest capable model</li>
+          <li>the router records its decision</li>
+          <li>your correction, if you disagree, becomes a ground-truth label for the next route</li>
+        </ol>
       </div>
 
       <div class="story">
         <span class="chapter">Story 03 · the budget stops the line</span>
         <h3>The KILL marker.</h3>
-        <p>Mid-day the spend snapshot crosses the threshold. The check writes the KILL marker.</p>
-        <p>The next metered leg refuses to start. You review the ledger, clear the marker with <code class="mono">resume</code> — and the record shows exactly what was spent, and on what.</p>
+        <ol>
+          <li>mid-day, the spend snapshot crosses the threshold</li>
+          <li>the check writes the KILL marker</li>
+          <li>the next metered leg refuses to start</li>
+          <li>you review the ledger, clear the marker with <code class="mono">resume</code> — and the record shows exactly what was spent, and on what</li>
+        </ol>
       </div>
 
       <div class="story">
         <span class="chapter">Story 04 · it learns from your corrections</span>
         <h3>Proposals, never auto-applied.</h3>
-        <p>Over a week your corrections pile up. The ledger report compares the override rate with pre-registered bars and prints a proposal.</p>
-        <p>Measure → propose → <strong>you approve</strong> → A/B → adopt. Nothing changes itself.</p>
+        <ol>
+          <li>over a week your corrections pile up</li>
+          <li>the ledger report compares the override rate with pre-registered bars</li>
+          <li>it prints a proposal — measure → propose → <strong>you approve</strong> → A/B → adopt</li>
+          <li>nothing changes itself</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 05 · the receipt anyone can verify</span>
+        <h3>"Verify it offline."</h3>
+        <ol>
+          <li>every package leaves a self-contained compliance pack: its ledger rows, the verified chain segment, the derived controls</li>
+          <li>the pack is sealed (its own hash) and signed — Ed25519, DSSE</li>
+          <li>a third party runs <code class="mono">agent-compliance verify PACK.json</code> — recomputing the hash, the chain and the controls from the pack's own bytes</li>
+          <li>no key file, no service: the public key travels in the pack — or pin the PEM you trust</li>
+        </ol>
+        <p>Exit codes separate malformed, tampered, provenance-unmet and an untrusted key.</p>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 06 · the NO-GO</span>
+        <h3>"A NO-GO sends it back to the architect."</h3>
+        <ol>
+          <li>qa re-derives every criterion; the verdict is NO-GO — or you reject at the gate</li>
+          <li>the state machine routes a <strong>new architect leg</strong> — never a developer patch</li>
+          <li>three consecutive leg deaths escalate the package to you</li>
+          <li>the rejection is recorded in the ledger — never a silent retry</li>
+        </ol>
       </div>
     </div>
+    <details class="more-stories">
+      <summary>Show 9 more use cases</summary>
+      <div class="stories">
+        <div class="story">
+          <span class="chapter">Story 07 · the crash</span>
+          <h3>"A dead leg resumes from the state file."</h3>
+          <ol>
+            <li>a leg dies — timeout, reboot, a crash</li>
+            <li>the state file holds where the package was; you resume it from there</li>
+            <li>three consecutive deaths escalate the package to you</li>
+            <li>the state and the worktree are kept — nothing is silently dropped</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 08 · the editor leg</span>
+          <h3>"Watch it work in the editor."</h3>
+          <ol>
+            <li>attach mode opens a worktree-bound Copilot session in a VSCode window</li>
+            <li>you watch the developer leg work — or run it headless, unattended</li>
+            <li>the driver records an attach leg identically to a headless one</li>
+            <li>the same gates, the same ledger</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 09 · the worktree</span>
+          <h3>"Every package gets its own worktree."</h3>
+          <ol>
+            <li>prepare records <code class="mono">base_commit</code> and cuts the worktree from it — never from a moved main</li>
+            <li>a dirty-tree witness brackets the package: your uncommitted work stays untouched</li>
+            <li>a scope event is any diff outside the manifest — zero is an acceptance criterion</li>
+            <li>prompts are guidance; isolation is the boundary</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 10 · the handoff contract</span>
+          <h3>"A malformed handoff is refused at write time."</h3>
+          <ol>
+            <li>each role transition produces its handoff artifact — design, implementation, verdict</li>
+            <li>three strict JSON schemas validate at write time</li>
+            <li>a malformed handoff is refused when written — not discovered at the gate</li>
+            <li>the next leg cannot start without your gate approval</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 11 · the red-first drill</span>
+          <h3>"Make it red, then make it green."</h3>
+          <ol>
+            <li>every fix ships with a test that fails first</li>
+            <li>every mechanism is RED-drilled: break → red → restore → green</li>
+            <li>a green suite you can't make red proves nothing</li>
+            <li>the drill is recorded in the verdict evidence</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 12 · the context split</span>
+          <h3>"Personal keys, work keys."</h3>
+          <ol>
+            <li><code class="mono">config/profiles.yaml</code> maps each context to a provider allowlist and its own roots</li>
+            <li>personal: all registry providers; work: Copilot only — your org's policy</li>
+            <li>a provider outside the active profile's allowlist refuses before any spend</li>
+            <li>separate secrets, separate ledgers, separate checkout roots — nothing crosses the line</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 13 · the cheaper shape</span>
+          <h3>"Route by cost-per-correct-package."</h3>
+          <ol>
+            <li>not every package needs three roles</li>
+            <li>single-session + drilled QA is the class default; the full pipeline where the split earns its keep</li>
+            <li>an A/B comparison priced the full pipeline at $0.43 vs $0.28 per correct task — so the default became the cheaper shape</li>
+            <li>the headline metric is cost-per-correct-package — never token counts</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 14 · the rehearsal</span>
+          <h3>"Seven packages through the real pipeline before any release."</h3>
+          <ol>
+            <li>RH-1..RH-7 ran end-to-end: prepare → legs → gates → purity</li>
+            <li>owner gates, drilled QA, purity clean</li>
+            <li>the rehearsal record is what the release rests on</li>
+            <li>the work benchmark + rehearsal kit writes the record</li>
+          </ol>
+        </div>
+
+        <div class="story">
+          <span class="chapter">Story 15 · the stop buttons</span>
+          <h3>"Pause, kill, withdraw."</h3>
+          <ol>
+            <li>pause: the flag refuses new leg launches</li>
+            <li>kill: the KILL marker stops new spend until you clear it</li>
+            <li>withdraw: down → remove cron → burn the credentials → delete the fork → commit the honest verdict</li>
+            <li>the only irreversible cost is the recorded evidence — which is the point</li>
+          </ol>
+        </div>
+      </div>
+    </details>
   </div>
 </section>
 

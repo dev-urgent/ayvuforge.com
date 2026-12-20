@@ -59,7 +59,7 @@ a.card{display:block}
 a.card:hover{border-color:rgba(245,165,36,.45)}
 .tick{width:34px;height:34px;border-radius:10px;background:rgba(245,165,36,.14);border:1px solid rgba(245,165,36,.4);margin-bottom:14px;display:flex;align-items:center;justify-content:center;color:var(--amber);font-weight:800;font-size:.85rem}
 
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}
 .step .n{font-family:'JetBrains Mono',monospace;width:30px;height:30px;border-radius:50%;background:var(--grad);color:#1A0F02;font-weight:700;font-size:.85rem;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .step h3{font-size:.98rem;margin:0 0 4px}
@@ -137,6 +137,7 @@ footer a:hover{color:var(--amber)}
   .band .outer{flex-direction:column;align-items:flex-start}
   .two{grid-template-columns:1fr}
   .grid.cols-2{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}

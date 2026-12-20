@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AyvuForge — the evidence-bound agent harness</title>
-<meta name="description" content="AyvuForge — the evidence-bound agent harness: packages, role pipelines, owner gates, a ledger, and budgeted autonomy. Bring your own model.">
+<title>AyvuForge — the orchestratable, evidence-bound agent harness</title>
+<meta name="description" content="AyvuForge — the orchestratable agent harness: scope packs for software development (SDLC) and materials-science R&D over one governance core — workflows as data, an agent catalog, SKILL.md skills, MCP tools, owner gates, a ledger. Bring your own model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
@@ -40,7 +40,7 @@ a{color:inherit;text-decoration:none}
 .btn.ghost{border:1px solid rgba(232,236,243,.22);color:var(--ink)}
 .btn.ghost:hover{border-color:rgba(232,236,243,.5)}
 .hero-art svg{width:100%;height:auto;display:block}
-.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;grid-column:1/-1;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;grid-column:1/-1;margin-top:10px}
 .stats div{background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
 .stats b{display:block;font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
 .stats span{font-size:.78rem;color:var(--muted)}
@@ -202,6 +202,7 @@ details.more-stories > .stories{margin-top:18px}
     <nav class="links">
       <a href="#for">Who it's for</a>
       <a href="#does">What it does</a>
+      <a href="#scopes">Scopes</a>
       <a href="#pipeline">The pipeline</a>
       <a href="#examples">Examples</a>
       <a href="#guardrails">Guardrails</a>
@@ -213,9 +214,9 @@ details.more-stories > .stories{margin-top:18px}
 <section class="hero"><div class="dotgrid"></div>
   <div class="wrap">
     <div>
-      <p class="eyebrow">The Evidence-Bound Agent Harness</p>
+      <p class="eyebrow">The Orchestratable Agent Harness</p>
       <h1>Agent work,<br>bound to evidence.</h1>
-      <p>AyvuForge is an open-source harness that puts a disciplined, auditable, cost-bounded way of working with coding agents between you and the model. An agent harness is the layer between you and the AI coder: it reads your request, runs the real work as a pipeline with owner gates, and keeps a ledger behind every step — so the work is verifiable, the money is measured, and you stay in control.</p>
+      <p>AyvuForge is an open-source, <strong>orchestratable agent harness</strong> that puts a disciplined, auditable, cost-bounded way of working between you and the model — in any technical scope. It evolved from an SDLC harness into a scope-orchestrated one: workflows as data, an agent catalog, <span class="mono">SKILL.md</span> skills, MCP tools. Two scope packs already ship — <strong>software development</strong> (the architect → developer → qa pipeline with owner gates) and <strong>materials-science R&amp;D</strong> (the materials skills, the tool gateway, OPTIMADE, the campaign runner) — over one governance core: a ledger behind every step, so the work is verifiable, the money is measured, and you stay in control.</p>
       <div class="cta">
         <a class="btn primary" href="#docs">Start here →</a>
         <a class="btn ghost" href="#pipeline">See the pipeline →</a>
@@ -238,6 +239,7 @@ details.more-stories > .stories{margin-top:18px}
       </svg>
     </div>
     <div class="stats">
+      <div><b>2</b><span>scope packs — SDLC + materials R&amp;D</span></div>
       <div><b>5/5</b><span>pilot packages closed GO</span></div>
       <div><b>0</b><span>defects escaped to production</span></div>
       <div><b>3</b><span>owner gates per package</span></div>
@@ -255,6 +257,7 @@ details.more-stories > .stories{margin-top:18px}
     <div class="grid">
       <div class="card"><h3>The first-time builder</h3><p>You know what you need, not how to build it. Say it in plain words — the harness asks the right questions and builds with you.</p></div>
       <div class="card"><h3>The developer</h3><p>Your repo, your models, your keys. Every change is a package: acceptance criteria, a budget, and the gates you approve.</p></div>
+      <div class="card"><h3>The researcher</h3><p>Materials R&amp;D: a skill pack, a tool gateway and a campaign runner over OPTIMADE — every result recorded with the provenance to show it.</p></div>
       <div class="card"><h3>The team that must prove it</h3><p>Every gate, decision and cost lands in the ledger; a signed compliance pack lets a third party verify a package offline.</p></div>
     </div>
   </div>
@@ -264,7 +267,7 @@ details.more-stories > .stories{margin-top:18px}
   <div class="wrap">
     <p class="kicker">What it does</p>
     <h2>A pipeline with gates, not a prompt</h2>
-    <p class="lede">An agent harness is the layer between you and the coding agent: it decides what a request needs, runs the deep work in isolation, and stops at your approval gates. AyvuForge is three layers, each independently useful: the methodology, the interaction layer, and the pipeline driver (an optional async intake was evaluated — none of the candidates were adopted).</p>
+    <p class="lede">An agent harness is the layer between you and the agent: it decides what a request needs, runs the deep work in isolation, and stops at your approval gates. AyvuForge is a governance core plus scope packs, each independently useful: the methodology, the interaction layer, the pipeline driver, and the scope packs — SDLC and materials R&amp;D — over one orchestration core (an optional async intake was evaluated — none of the candidates were adopted).</p>
     <div class="grid">
       <div class="card"><div class="tick">01</div><h3>The role pipeline</h3><p>A request becomes a package — the unit of work: one manifest, acceptance criteria, a budget. Architect → developer → qa run as fresh sessions, each in its own worktree (a fresh copy of your repo).</p></div>
       <div class="card"><div class="tick">02</div><h3>Owner gates</h3><p>Design, implementation and verdict checkpoints the owner decides — explicit stops, never suggestions.</p></div>
@@ -272,7 +275,21 @@ details.more-stories > .stories{margin-top:18px}
       <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Per-role budgets stated before the leg (one fresh session of a role); a KILL marker — the stop signal the driver obeys — and daily balance snapshots.</p></div>
       <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs</h3><p>Three strict JSON schemas at write time — a malformed handoff is refused when written, not discovered at the gate.</p></div>
       <div class="card"><div class="tick">06</div><h3>Verification by drill</h3><p>Red-first tests; every mechanism is RED-drilled (break → red → restore → green). A green suite you can't make red proves nothing.</p></div>
+      <div class="card"><div class="tick">07</div><h3>Scope-aware orchestration</h3><p>A scope declares itself in <span class="mono">scope.yaml</span>: its workflow (as data), its agent catalog (bundles), its skills (<span class="mono">SKILL.md</span>) and its tools (MCP). The harness follows the scope — the SDLC ceremony, or the materials campaign.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="scopes">
+  <div class="wrap">
+    <p class="kicker">The scopes</p>
+    <h2>One harness, two scope packs — orchestration as data</h2>
+    <p class="lede">A scope is a pack, not a fork: <span class="mono">scope.yaml</span> selects the workflow, the agent catalog is data, the skills are plain <span class="mono">SKILL.md</span> folders, the tools ride MCP. The governance core — gates, the ledger, the evidence — is shared.</p>
+    <div class="grid cols-2">
+      <div class="card"><h3>The SDLC pack — software development</h3><p>The software factory: architect → developer → qa in fresh sessions, per-package worktrees, owner gates at design / implementation / verdict, red-first tests, the signed compliance pack. The ceremony the harness was built on.</p></div>
+      <div class="card"><h3>The R&amp;D pack — materials science</h3><p>The research scope: four materials skills (structure-validate, optimade-query, optimade-fetch, mlip-relax), the MCP tool gateway (structure validation, MLIP relax, DFT submit → poll), OPTIMADE, a campaign runner (propose → compute → evaluate → gate → record) with a content-addressed provenance DAG, and real engines — pymatgen/ASE, MACE-MP-0, PySCF, plus a DFT scheduler seam.</p></div>
+    </div>
+    <p class="flow-note">The standards: Agent Skills (<span class="mono">SKILL.md</span>), MCP, OpenTelemetry GenAI, in-toto / DSSE — own the governance layer, adopt the rest.</p>
   </div>
 </section>
 
@@ -290,7 +307,7 @@ details.more-stories > .stories{margin-top:18px}
       <span class="gate" tabindex="0" aria-describedby="pt-gate-verdict">owner gate · verdict<span class="tip" id="pt-gate-verdict" role="tooltip">You decide: accept the evidence — or a NO-GO sends the package back to a new architect leg.</span></span><span class="arr">→</span>
       <span class="node" tabindex="0" aria-describedby="pt-done">done<span class="tip" id="pt-done" role="tooltip">The package is closed; the verdict and its evidence stay in the ledger.</span></span>
     </div>
-    <p class="flow-note">A NO-GO (the QA verdict that declines acceptance) sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
+    <p class="flow-note">A NO-GO (the QA verdict that declines acceptance) sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work). This is the SDLC scope's workflow — a scope declares its own workflow as data (the materials scope runs propose → compute → evaluate → gate → record).</p>
   </div>
 </section>
 

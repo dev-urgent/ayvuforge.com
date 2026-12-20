@@ -252,13 +252,15 @@ details.more-stories > .stories{margin-top:18px}
 <section id="for">
   <div class="wrap">
     <p class="kicker">Who it's for</p>
-    <h2>From the first-time builder to the auditor</h2>
-    <p class="lede">The same surface guides a novice and runs a professional package. Bring your own model keys — AyvuForge guides, it never holds your money.</p>
+    <h2>Two audiences, one governance core — the SDLC pack and the R&amp;D pack</h2>
+    <p class="lede">The same surface serves a software team (the <strong>SDLC pack</strong>) and a materials-science R&amp;D team (the <strong>R&amp;D pack</strong>). Bring your own model keys — AyvuForge guides, it never holds your money.</p>
     <div class="grid">
-      <div class="card"><h3>The first-time builder</h3><p>You know what you need, not how to build it. Say it in plain words — the harness asks the right questions and builds with you.</p></div>
-      <div class="card"><h3>The developer</h3><p>Your repo, your models, your keys. Every change is a package: acceptance criteria, a budget, and the gates you approve.</p></div>
-      <div class="card"><h3>The researcher</h3><p>Materials R&amp;D: a skill pack, a tool gateway and a campaign runner over OPTIMADE — every result recorded with the provenance to show it.</p></div>
-      <div class="card"><h3>The team that must prove it</h3><p>Every gate, decision and cost lands in the ledger; a signed compliance pack lets a third party verify a package offline.</p></div>
+      <div class="card"><h3>The developer · SDLC pack</h3><p>Your repo, your models, your keys. Every change is a package: acceptance criteria, a budget, the architect → developer → qa pipeline, and the gates you approve.</p></div>
+      <div class="card"><h3>The first-time builder · SDLC pack</h3><p>You know what you need, not how to build it. Say it in plain words — the harness asks the right questions and builds with you.</p></div>
+      <div class="card"><h3>The researcher · R&amp;D pack</h3><p>Materials science: validate a structure (pymatgen/ASE), query OPTIMADE, run an MLIP relaxation (MACE-MP-0) or a DFT job (PySCF; QE/VASP via a scheduler) — every tool call a provenance record.</p></div>
+      <div class="card"><h3>The product / process engineer · R&amp;D pack</h3><p>Instrument data (NeXus / NOMAD), property lookups through one OPTIMADE surface, and a campaign runner (propose → compute → evaluate → gate → record) that gates each step with you.</p></div>
+      <div class="card"><h3>The data engineer · R&amp;D pack</h3><p>The data plane: the OPTIMADE-compliant read API over your datasets, the NOMAD/NeXus intake, the content-addressed provenance DAG — the same governance contracts as the SDLC pack.</p></div>
+      <div class="card"><h3>The team that must prove it · both packs</h3><p>Every gate, decision and cost lands in the ledger; a signed compliance pack lets a third party verify a package offline.</p></div>
     </div>
   </div>
 </section>
@@ -266,16 +268,20 @@ details.more-stories > .stories{margin-top:18px}
 <section id="does">
   <div class="wrap">
     <p class="kicker">What it does</p>
-    <h2>A pipeline with gates, not a prompt</h2>
-    <p class="lede">An agent harness is the layer between you and the agent: it decides what a request needs, runs the deep work in isolation, and stops at your approval gates. AyvuForge is a governance core plus scope packs, each independently useful: the methodology, the interaction layer, the pipeline driver, and the scope packs — SDLC and materials R&amp;D — over one orchestration core (an optional async intake was evaluated — none of the candidates were adopted).</p>
+    <h2>A governance core with gates — and two scope packs</h2>
+    <p class="lede">An agent harness is the layer between you and the agent: it decides what a request needs, runs the deep work in isolation, and stops at your approval gates. AyvuForge is a shared governance core — gates, ledger, budget, evidence — plus two scope packs: the <strong>SDLC pack</strong> (the software factory) and the <strong>R&amp;D pack</strong> (materials science). An optional async intake was evaluated — none of the candidates were adopted.</p>
     <div class="grid">
-      <div class="card"><div class="tick">01</div><h3>The role pipeline</h3><p>A request becomes a package — the unit of work: one manifest, acceptance criteria, a budget. Architect → developer → qa run as fresh sessions, each in its own worktree (a fresh copy of your repo).</p></div>
-      <div class="card"><div class="tick">02</div><h3>Owner gates</h3><p>Design, implementation and verdict checkpoints the owner decides — explicit stops, never suggestions.</p></div>
-      <div class="card"><div class="tick">03</div><h3>A ledger</h3><p>Decisions, costs and outcomes recorded append-only — nothing is rewritten. Every claim classed verified / reference / deferred.</p></div>
-      <div class="card"><div class="tick">04</div><h3>Budget and cost governance</h3><p>Per-role budgets stated before the leg (one fresh session of a role); a KILL marker — the stop signal the driver obeys — and daily balance snapshots.</p></div>
-      <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs</h3><p>Three strict JSON schemas at write time — a malformed handoff is refused when written, not discovered at the gate.</p></div>
-      <div class="card"><div class="tick">06</div><h3>Verification by drill</h3><p>Red-first tests; every mechanism is RED-drilled (break → red → restore → green). A green suite you can't make red proves nothing.</p></div>
-      <div class="card"><div class="tick">07</div><h3>Scope-aware orchestration</h3><p>A scope declares itself in <span class="mono">scope.yaml</span>: its workflow (as data), its agent catalog (bundles), its skills (<span class="mono">SKILL.md</span>) and its tools (MCP). The harness follows the scope — the SDLC ceremony, or the materials campaign.</p></div>
+      <div class="card"><div class="tick">01</div><h3>The role pipeline · SDLC pack</h3><p>A request becomes a package — the unit of work: one manifest, acceptance criteria, a budget. Architect → developer → qa run as fresh sessions, each in its own worktree (a fresh copy of your repo).</p></div>
+      <div class="card"><div class="tick">02</div><h3>Owner gates · both packs</h3><p>Design, implementation and verdict checkpoints the owner decides — explicit stops, never suggestions. The R&amp;D campaign gates at the same table.</p></div>
+      <div class="card"><div class="tick">03</div><h3>A ledger · both packs</h3><p>Decisions, costs and outcomes recorded append-only — nothing is rewritten. Every claim classed verified / reference / deferred.</p></div>
+      <div class="card"><div class="tick">04</div><h3>Budget and cost governance · both packs</h3><p>Per-role budgets stated before the leg (one fresh session of a role); a KILL marker — the stop signal the driver obeys — and daily balance snapshots.</p></div>
+      <div class="card"><div class="tick">05</div><h3>Schema-validated handoffs · SDLC pack</h3><p>Three strict JSON schemas at write time — a malformed handoff is refused when written, not discovered at the gate.</p></div>
+      <div class="card"><div class="tick">06</div><h3>Verification by drill · both packs</h3><p>Red-first tests; every mechanism is RED-drilled (break → red → restore → green). A green suite you can't make red proves nothing.</p></div>
+      <div class="card"><div class="tick">07</div><h3>Scope-aware orchestration · both packs</h3><p>A scope declares itself in <span class="mono">scope.yaml</span>: its workflow (as data), its agent catalog (bundles), its skills (<span class="mono">SKILL.md</span>) and its tools (MCP). The harness follows the scope — the SDLC ceremony, or the materials campaign.</p></div>
+      <div class="card"><div class="tick">08</div><h3>The materials skill pack · R&amp;D pack</h3><p>Four plain <span class="mono">SKILL.md</span> skills — <span class="mono">materials-structure-validate</span>, <span class="mono">materials-optimade-query</span>, <span class="mono">materials-optimade-fetch</span>, <span class="mono">materials-mlip-relax</span> — each with an eval set and a fixture corpus.</p></div>
+      <div class="card"><div class="tick">09</div><h3>The MCP tool gateway · R&amp;D pack</h3><p><span class="mono">materials_mcp.py</span>: structure validation (pymatgen/ASE), MLIP relaxation (MACE-MP-0), DFT submit → poll (PySCF; QE/VASP via a scheduler — the engine's own input deck and output parsing). No silent defaults on any input.</p></div>
+      <div class="card"><div class="tick">10</div><h3>The OPTIMADE data plane · R&amp;D pack</h3><p>The OPTIMADE read client and the OPTIMADE-compliant read API over your datasets; NOMAD/NeXus intake — adopt the standard, never fork it.</p></div>
+      <div class="card"><div class="tick">11</div><h3>The campaign runner + provenance DAG · R&amp;D pack</h3><p>propose → compute → evaluate → gate → record with human-attended gates; every record content-addressed — an in-toto Statement in a DSSE envelope, an OTel GenAI-shaped span.</p></div>
     </div>
   </div>
 </section>
@@ -296,7 +302,7 @@ details.more-stories > .stories{margin-top:18px}
 <section id="pipeline">
   <div class="wrap">
     <p class="kicker">The pipeline</p>
-    <h2>Three roles, three owner gates</h2>
+    <h2>The SDLC pack — three roles, three owner gates</h2>
     <p class="lede">One fresh session per role, an owner gate between each — the harness refuses to approve its own work. Hover or focus a step for detail.</p>
     <div class="flow">
       <span class="node" tabindex="0" aria-describedby="pt-architect">architect<span class="tip" id="pt-architect" role="tooltip">Designs the change — what, where, why, and the acceptance criteria — in a fresh session.</span></span><span class="arr">→</span>
@@ -307,15 +313,24 @@ details.more-stories > .stories{margin-top:18px}
       <span class="gate" tabindex="0" aria-describedby="pt-gate-verdict">owner gate · verdict<span class="tip" id="pt-gate-verdict" role="tooltip">You decide: accept the evidence — or a NO-GO sends the package back to a new architect leg.</span></span><span class="arr">→</span>
       <span class="node" tabindex="0" aria-describedby="pt-done">done<span class="tip" id="pt-done" role="tooltip">The package is closed; the verdict and its evidence stay in the ledger.</span></span>
     </div>
-    <p class="flow-note">A NO-GO (the QA verdict that declines acceptance) sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work). This is the SDLC scope's workflow — a scope declares its own workflow as data (the materials scope runs propose → compute → evaluate → gate → record).</p>
+    <p class="flow-note">A NO-GO (the QA verdict that declines acceptance) sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work). This is the SDLC scope's workflow — a scope declares its own workflow as data (the materials scope runs propose → compute → evaluate → gate → record).    <h3 style="margin-top:34px">The R&amp;D pack — the materials campaign</h3>
+    <p class="lede">A scope declares its own workflow as data: the materials scope runs five stages, with a human-attended gate and a content-addressed provenance record per step. Hover or focus a step for detail.</p>
+    <div class="flow">
+      <span class="node" tabindex="0" aria-describedby="pt-propose">propose<span class="tip" id="pt-propose" role="tooltip">The question: which structure, which property, which candidate set — with the acceptance criteria stated first.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-compute">compute<span class="tip" id="pt-compute" role="tooltip">The real tools: structure validate (pymatgen/ASE), MLIP relaxation (MACE-MP-0), DFT submit → poll (PySCF; QE/VASP via a scheduler).</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-evaluate">evaluate<span class="tip" id="pt-evaluate" role="tooltip">The result judged against the criteria — the verdict, with its evidence.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="pt-gate-rnd">owner gate<span class="tip" id="pt-gate-rnd" role="tooltip">You decide: accept the result — or send the campaign back.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-record">record<span class="tip" id="pt-record" role="tooltip">A content-addressed provenance record — the in-toto Statement in a DSSE envelope — joins the DAG and the ledger.</span></span>
+    </div>
+    <p class="flow-note">The materials campaign (S4) — <span class="mono">propose → compute → evaluate → gate → record</span> — is the R&amp;D scope's workflow, defined as data (<span class="mono">config/workflows.yaml</span>). Its tools are the S2 MCP gateway; its skills the S1 materials pack; its data plane OPTIMADE and the NOMAD/NeXus intake.</p>
   </div>
 </section>
 
 <section id="usecases">
   <div class="wrap">
     <p class="kicker">Use cases</p>
-    <h2>Fifteen stories from a day with the harness</h2>
-    <p class="lede">The flows, in plain words. Six to start — nine more behind the button. The full use-case manual, with artifacts, gates and failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
+    <h2>Twenty stories — fifteen SDLC, five R&amp;D</h2>
+    <p class="lede">The flows, in plain words. Six SDLC stories to start, nine more behind the button — and five materials-science (R&amp;D) stories below them. The full use-case manual, with artifacts, gates and failure modes: <a href="https://github.com/dev-urgent/ayvuforge/blob/main/docs/use-cases.md" style="color:var(--amber)">docs/use-cases.md →</a></p>
     <div class="stories">
       <div class="story">
         <span class="chapter">Story 01 · the first governed change</span>
@@ -488,6 +503,60 @@ details.more-stories > .stories{margin-top:18px}
         </div>
       </div>
     </details>
+
+    <h3 style="margin-top:38px">The R&amp;D pack — five materials-science stories</h3>
+    <div class="stories">
+      <div class="story">
+        <span class="chapter">Story 16 · the structure check</span>
+        <h3>"Validate this structure."</h3>
+        <ol>
+          <li>the <code class="mono">materials-structure-validate</code> skill reads the CIF — the lattice, the sites, the formula</li>
+          <li>pymatgen validates and round-trips it; ASE cross-checks the atom count</li>
+          <li>an invalid structure refuses, naming the problem</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 17 · the OPTIMADE query</span>
+        <h3>"Ask the providers — one query language."</h3>
+        <ol>
+          <li>the <code class="mono">materials-optimade-query</code> skill writes a filter — <code class="mono">elements HAS "Si"</code></li>
+          <li>the OPTIMADE read client queries the providers, paging through <code class="mono">links.next</code></li>
+          <li>the same filter runs against your own datasets — the OPTIMADE-compliant read API</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 18 · the MLIP relaxation</span>
+        <h3>"Relax the cell — before the DFT bill."</h3>
+        <ol>
+          <li><code class="mono">materials_mlip_relax_submit</code> takes the structure and a model (MACE)</li>
+          <li>the gateway runs MACE-MP-0 through ASE: energy before, energy after, the steps, the fmax</li>
+          <li>the poll returns the completed job — and a provenance record</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 19 · the DFT job</span>
+        <h3>"Submit → poll — the engine's own deck."</h3>
+        <ol>
+          <li><code class="mono">materials_dft_submit</code> takes the structure, the code and the parameters — no silent defaults</li>
+          <li>PySCF runs a molecular DFT; QE/VASP go through the scheduler seam — <code class="mono">pw.in</code> or <code class="mono">INCAR</code> + <code class="mono">POSCAR</code>, submit → poll</li>
+          <li>on completion the engine's own output is parsed — the last total-energy line</li>
+        </ol>
+      </div>
+
+      <div class="story">
+        <span class="chapter">Story 20 · the campaign</span>
+        <h3>"propose → compute → evaluate → gate → record."</h3>
+        <ol>
+          <li>the campaign runner runs the five stages with a human-attended gate</li>
+          <li>each step writes a content-addressed provenance record — an in-toto Statement in a DSSE envelope</li>
+          <li>the records form the DAG — nodes are record hashes, edges where an input hash equals an output hash</li>
+          <li>the ledger keeps the trail: claim classes, gates, the verdict</li>
+        </ol>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -550,14 +619,15 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
 <section id="how">
   <div class="wrap">
     <p class="kicker">How it does it</p>
-    <h2>Five practices</h2>
-    <p class="lede">The work is evidence-bound from the first line to the record.</p>
+    <h2>Six practices — shared core, two scope loops</h2>
+    <p class="lede">The work is evidence-bound from the first line to the record — in the SDLC pack and in the R&amp;D pack alike.</p>
     <div class="steps">
-      <div class="step"><div class="n">1</div><h3>Evidence-bound delivery</h3><p>The work is framed as a package with checkable acceptance criteria — no criterion, no package.</p></div>
-      <div class="step"><div class="n">2</div><h3>The gated package</h3><p>Three roles, a fresh session each, an owner gate between: design → impl → verdict.</p></div>
-      <div class="step"><div class="n">3</div><h3>Budgeted autonomy</h3><p>Per-role budgets stated before the leg; spend stops at 80%, one recovery, then escalation.</p></div>
-      <div class="step"><div class="n">4</div><h3>Human-gated calibration</h3><p>Owner corrections become ground-truth labels; proposals are shown to you, never auto-applied.</p></div>
-      <div class="step"><div class="n">5</div><h3>Guardrails that hold</h3><p>Isolation in per-package worktrees, schema-validated handoffs, a tamper-chained ledger.</p></div>
+      <div class="step"><div class="n">1</div><h3>Evidence-bound delivery</h3><p>Every ask is a contract with checkable acceptance criteria — the SDLC package, or the R&amp;D campaign run; no criterion, no work.</p></div>
+      <div class="step"><div class="n">2</div><h3>The gated package · SDLC</h3><p>Three roles, a fresh session each, an owner gate between: design → impl → verdict.</p></div>
+      <div class="step"><div class="n">3</div><h3>The campaign loop · R&amp;D</h3><p>propose → compute → evaluate → gate → record; a human-attended gate, a content-addressed provenance record per step.</p></div>
+      <div class="step"><div class="n">4</div><h3>Budgeted autonomy</h3><p>Per-role budgets stated before the leg; spend stops at 80%, one recovery, then escalation.</p></div>
+      <div class="step"><div class="n">5</div><h3>Human-gated calibration</h3><p>Owner corrections become ground-truth labels; proposals are shown to you, never auto-applied.</p></div>
+      <div class="step"><div class="n">6</div><h3>Guardrails that hold</h3><p>Isolation in per-package worktrees, schema-validated handoffs, a tamper-chained ledger — and no silent defaults on any tool input.</p></div>
     </div>
   </div>
 </section>
@@ -598,12 +668,18 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
       <div class="bar-row"><span class="lbl">comparable</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>~4.9M tokens</b></div>
     </div>
     <p class="lede" style="margin-top:16px">The improvement, plainly: every package landed GO with nothing escaped, for ~63% fewer tokens than the comparable fix-wave campaign. The price was the human handoff overhead — 67.1% (developer) / 91.3% (architect) — which the harness now automates.</p>
-    <p class="lede" style="margin-top:30px">Since the pilot, the harness has been running on itself — and the ledger keeps the record (<span style="white-space:nowrap">2026-12-19</span>):</p>
+    <p class="lede" style="margin-top:30px">Since the pilot, the harness has been running on itself — and the ledger keeps the record (<span style="white-space:nowrap">2026-12-20</span>):</p>
     <div class="bignums">
-      <div class="bignum"><b>2,699</b><span>tests pass in a clean checkout — 100.0% coverage</span></div>
+      <div class="bignum"><b>2,851</b><span>tests pass in a clean checkout — 100.0% coverage</span></div>
       <div class="bignum"><b>579</b><span>legs run — 432 completed, 143 failed and resumed, 4 unrecorded</span></div>
       <div class="bignum"><b>469</b><span>gate decisions — 451 approved, 18 rejected</span></div>
-      <div class="bignum"><b>151</b><span>packages — 108 GO, 5 RECORD, 0 NO-GO, 12 without a verdict</span></div>
+      <div class="bignum"><b>151</b><span>packages — 114 GO, 5 RECORD, 0 NO-GO, 32 without a verdict</span></div>
+    </div>
+    <div class="bignums" style="margin-top:14px">
+      <div class="bignum"><b>37,211</b><span>interaction records captured — 4,926 routed proof-first; 451 gate approvals, 133 verdicts shipped</span></div>
+      <div class="bignum"><b>662</b><span>decision cards presented — 648 recommendations accepted, 14 refuted</span></div>
+      <div class="bignum"><b>12,779</b><span>ledger rows — the append-only record of every decision</span></div>
+      <div class="bignum"><b>2</b><span>scope packs shipped — the SDLC pack and the materials R&amp;D pack</span></div>
     </div>
   </div>
 </section>
@@ -650,7 +726,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
         <p>A 7.4M-read leg: <strong>$0.02–0.11</strong> on cache-capable rows vs <strong>$0.68</strong> without the cache. The burn model assumes an 80% hit rate.</p>
       </div>
     </div>
-    <p class="lede" style="margin-top:26px"><strong>The meter on real use (<span style="white-space:nowrap">2026-12-19</span>):</strong> 579 legs run — 232.9M tokens in and 37.1M out; $47.65 metered on the priced providers (321 legs), 258 legs on a flat subscription.</p>
+    <p class="lede" style="margin-top:26px"><strong>The meter on real use (<span style="white-space:nowrap">2026-12-20</span>):</strong> 579 legs run — 232.9M tokens in and 37.1M out; $47.65 metered on the priced providers (321 legs — $0.148 per leg), 258 legs on a flat subscription. Across the ledger: 610 model calls against 7,684 local rows.</p>
   </div>
 </section>
 

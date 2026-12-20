@@ -253,7 +253,7 @@ details.more-stories > .stories{margin-top:18px}
       <span class="gate">owner gate · verdict</span><span class="arr">→</span>
       <span class="node">done</span>
     </div>
-    <p class="flow-note">A NO-GO sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three consecutive leg deaths escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
+    <p class="flow-note">A NO-GO sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
   </div>
 </section>
 
@@ -326,7 +326,7 @@ details.more-stories > .stories{margin-top:18px}
         <ol>
           <li>qa re-derives every criterion; the verdict is NO-GO — or you reject at the gate</li>
           <li>the state machine routes a <strong>new architect leg</strong> — never a developer patch</li>
-          <li>three consecutive leg deaths escalate the package to you</li>
+          <li>three failed legs in a row escalate the package to you</li>
           <li>the rejection is recorded in the ledger — never a silent retry</li>
         </ol>
       </div>
@@ -338,9 +338,9 @@ details.more-stories > .stories{margin-top:18px}
           <span class="chapter">Story 07 · the crash</span>
           <h3>"A dead leg resumes from the state file."</h3>
           <ol>
-            <li>a leg dies — timeout, reboot, a crash</li>
+            <li>a leg fails — timeout, reboot, a crash</li>
             <li>the state file holds where the package was; you resume it from there</li>
-            <li>three consecutive deaths escalate the package to you</li>
+            <li>three failed legs in a row escalate the package to you</li>
             <li>the state and the worktree are kept — nothing is silently dropped</li>
           </ol>
         </div>
@@ -474,7 +474,7 @@ python3 scripts/agent_pipeline.py approve DEMO-1 --gate verdict</pre>
     <ul class="rules">
       <li>a gate card — the page that renders the machine facts first: the record, then the alternatives</li>
       <li>a QA NO-GO, or your verdict rejection, sends the package back to a <strong>new architect leg</strong></li>
-      <li>three leg deaths escalate the package to you</li>
+      <li>three failed legs in a row escalate the package to you</li>
       <li>the metered leg is refused while the KILL marker or pause flag exists</li>
     </ul>
     <div class="two" style="margin-top:26px">

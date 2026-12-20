@@ -51,6 +51,7 @@ h2{font-size:clamp(1.6rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.15;mar
 .lede{color:var(--muted);max-width:46rem;margin:0 0 34px}
 
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}
 .card h3{margin:0 0 6px;font-size:1.02rem}
 .card p{margin:0;color:var(--muted);font-size:.93rem}
@@ -69,6 +70,41 @@ a.card:hover{border-color:rgba(245,165,36,.45)}
 .gate{padding:8px 12px;border-radius:10px;border:1px dashed rgba(245,165,36,.6);background:rgba(245,165,36,.08);color:var(--amber)}
 .arr{color:var(--muted)}
 .flow-note{margin-top:14px;color:var(--muted);font-size:.92rem;max-width:52rem}
+.flow .node,.flow .gate{position:relative;cursor:help}
+.flow .tip{
+  position:absolute;left:50%;bottom:calc(100% + 10px);z-index:10;
+  width:max-content;max-width:min(260px,70vw);padding:10px 12px;
+  border-radius:10px;border:1px solid var(--line);background:var(--panel-2);
+  color:var(--ink);font-family:Inter,system-ui,sans-serif;
+  font-size:.82rem;line-height:1.45;text-align:left;white-space:normal;
+  opacity:0;visibility:hidden;pointer-events:none;
+  transform:translateX(-50%) translateY(4px);
+  transition:opacity .15s ease,transform .15s ease;
+  box-shadow:0 14px 30px -12px rgba(0,0,0,.6);
+}
+.flow .tip::after{content:"";position:absolute;left:50%;top:100%;
+  transform:translateX(-50%);border:6px solid transparent;
+  border-top-color:var(--line)}
+.flow .node:hover .tip,.flow .node:focus-visible .tip,
+.flow .gate:hover .tip,.flow .gate:focus-visible .tip{
+  opacity:1;visibility:visible;transform:translateX(-50%) translateY(0)}
+.flow > :first-child .tip{left:0;transform:translateY(4px)}
+.flow > :first-child .tip::after{left:26px;transform:none}
+.flow > :last-child .tip{left:auto;right:0;transform:translateY(4px)}
+.flow > :last-child .tip::after{left:auto;right:26px;transform:none}
+.flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+.flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:translateY(0)}
+.flow [tabindex]:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (max-width:640px){
+  .flow .tip{position:fixed;left:12px;right:12px;bottom:12px;top:auto;width:auto;max-width:none;transform:none;font-size:.86rem}
+  .flow .tip::after{display:none}
+  .flow .node:hover .tip,.flow .node:focus-visible .tip,
+  .flow .gate:hover .tip,.flow .gate:focus-visible .tip{transform:none}
+  .flow > :first-child .tip,.flow > :last-child .tip{left:12px;right:12px;transform:none}
+  .flow > :first-child .tip::after,.flow > :last-child .tip::after{display:none}
+  .flow > :first-child:hover .tip,.flow > :first-child:focus-visible .tip,
+  .flow > :last-child:hover .tip,.flow > :last-child:focus-visible .tip{transform:none}
+}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}
 .code{background:#080B11;border:1px solid var(--line);border-radius:14px;padding:18px 20px;overflow:auto;font-family:'JetBrains Mono',monospace;font-size:.8rem;line-height:1.65;color:#C9D2E1;white-space:pre;margin:0}
@@ -100,6 +136,7 @@ footer a:hover{color:var(--amber)}
   .links{display:none}
   .band .outer{flex-direction:column;align-items:flex-start}
   .two{grid-template-columns:1fr}
+  .grid.cols-2{grid-template-columns:1fr}
   .stats{grid-template-columns:repeat(2,1fr)}
 }
 .dotgrid{position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(rgba(233,238,247,.10) 1px,transparent 1px);background-size:22px 22px;opacity:.55}
@@ -243,15 +280,15 @@ details.more-stories > .stories{margin-top:18px}
   <div class="wrap">
     <p class="kicker">The pipeline</p>
     <h2>Three roles, three owner gates</h2>
-    <p class="lede">One fresh session per role, an owner gate between each — the harness refuses to approve its own work.</p>
+    <p class="lede">One fresh session per role, an owner gate between each — the harness refuses to approve its own work. Hover or focus a step for detail.</p>
     <div class="flow">
-      <span class="node">architect</span><span class="arr">→</span>
-      <span class="gate">owner gate · design</span><span class="arr">→</span>
-      <span class="node">developer</span><span class="arr">→</span>
-      <span class="gate">owner gate · impl</span><span class="arr">→</span>
-      <span class="node">qa</span><span class="arr">→</span>
-      <span class="gate">owner gate · verdict</span><span class="arr">→</span>
-      <span class="node">done</span>
+      <span class="node" tabindex="0" aria-describedby="pt-architect">architect<span class="tip" id="pt-architect" role="tooltip">Designs the change — what, where, why, and the acceptance criteria — in a fresh session.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="pt-gate-design">owner gate · design<span class="tip" id="pt-gate-design" role="tooltip">You decide: approve the design to let the developer start — or send it back.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-developer">developer<span class="tip" id="pt-developer" role="tooltip">Implements to the acceptance criteria, red-first — a test that fails before the fix.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="pt-gate-impl">owner gate · impl<span class="tip" id="pt-gate-impl" role="tooltip">You decide: approve the implementation to let QA start.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-qa">qa<span class="tip" id="pt-qa" role="tooltip">An adversarial second lens: re-derives every criterion, re-runs every check, drills the mechanisms.</span></span><span class="arr">→</span>
+      <span class="gate" tabindex="0" aria-describedby="pt-gate-verdict">owner gate · verdict<span class="tip" id="pt-gate-verdict" role="tooltip">You decide: accept the evidence — or a NO-GO sends the package back to a new architect leg.</span></span><span class="arr">→</span>
+      <span class="node" tabindex="0" aria-describedby="pt-done">done<span class="tip" id="pt-done" role="tooltip">The package is closed; the verdict and its evidence stay in the ledger.</span></span>
     </div>
     <p class="flow-note">A NO-GO (the QA verdict that declines acceptance) sends the package back to a <strong>new architect leg — never a developer patch</strong> (a leg is one fresh session of a role). Three failed legs in a row escalate the package to the owner. The developer leg is refused until you approve the design; QA is refused until you approve the implementation. Single-role sessions for small packages; the pipeline pays where the architect/developer split matters (multi-edit, multi-file work).</p>
   </div>
@@ -544,6 +581,13 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
       <div class="bar-row"><span class="lbl">comparable</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><b>~4.9M tokens</b></div>
     </div>
     <p class="lede" style="margin-top:16px">The improvement, plainly: every package landed GO with nothing escaped, for ~63% fewer tokens than the comparable fix-wave campaign. The price was the human handoff overhead — 67.1% (developer) / 91.3% (architect) — which the harness now automates.</p>
+    <p class="lede" style="margin-top:30px">Since the pilot, the harness has been running on itself — and the ledger keeps the record (<span style="white-space:nowrap">2026-12-19</span>):</p>
+    <div class="bignums">
+      <div class="bignum"><b>2,699</b><span>tests pass in a clean checkout — 100.0% coverage</span></div>
+      <div class="bignum"><b>579</b><span>legs run — 432 completed, 143 failed and resumed, 4 unrecorded</span></div>
+      <div class="bignum"><b>469</b><span>gate decisions — 451 approved, 18 rejected</span></div>
+      <div class="bignum"><b>151</b><span>packages — 108 GO, 5 RECORD, 0 NO-GO, 12 without a verdict</span></div>
+    </div>
   </div>
 </section>
 <section id="economics">
@@ -589,6 +633,7 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
         <p>A 7.4M-read leg: <strong>$0.02–0.11</strong> on cache-capable rows vs <strong>$0.68</strong> without the cache. The burn model assumes an 80% hit rate.</p>
       </div>
     </div>
+    <p class="lede" style="margin-top:26px"><strong>The meter on real use (<span style="white-space:nowrap">2026-12-19</span>):</strong> 579 legs run — 232.9M tokens in and 37.1M out; $47.65 metered on the priced providers (321 legs), 258 legs on a flat subscription.</p>
   </div>
 </section>
 
@@ -677,10 +722,10 @@ python3 scripts/agent_cost.py resume     <span class="c"># clear it</span></pre>
 
 <section id="receipts">
   <div class="wrap">
-    <p class="kicker">The evidence layer · new 2026-12-19</p>
+    <p class="kicker">The evidence layer</p>
     <h2>A receipt anyone can verify — offline</h2>
     <p class="lede">Every package leaves a self-contained compliance pack: its ledger rows, the verified chain segment, the derived controls — sealed and signed. A third party checks it from the file alone, with no key file and no service.</p>
-    <div class="grid">
+    <div class="grid cols-2">
       <div class="card"><h3>Signed — Ed25519</h3><p>The pack carries an EdDSA (Ed25519) DSSE (Dead Simple Signing Envelope) signature over the canonical recomputed values. Verify it with the public key that travels in the pack — or pin the PEM you trust.</p></div>
       <div class="card"><h3>Offline verify tiers</h3><p><code class="mono">agent-compliance verify PACK.json</code> recomputes the pack hash, the ledger chain and the controls from the pack's own bytes; the exit-code contract separates malformed, tampered, provenance-unmet and untrusted.</p></div>
       <div class="card"><h3>The key chain</h3><p>Succession and revocation are signed, hash-linked chain entries: the root is pinned, an old receipt still verifies, and a revoked key is decided by the attested signing instant.</p></div>
